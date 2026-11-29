@@ -10,12 +10,12 @@ public class Operation
 
     public void Add(int amount)
     {
-        item.amount += amount;
+        item.quantity += amount;
     }
 
     public void Substract(int amount)
     {
-        item.amount -= amount;
+        item.quantity -= amount;
     }
 
     public void SetName(string newName)
