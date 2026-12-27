@@ -1,53 +1,88 @@
 ﻿
 public class Warehouse
 {
-    private UserSystem user;
-    private DataCommunicator dataCommunicator;
-    public Warehouse()
-    {
-        var dataCommunicator = new DataCommunicator();
+    //TODO: Password hashing
+    private DataCommunicator dataCommunicator = new DataCommunicator();
 
-        user = new UserSystem(dataCommunicator);
+
+
+    //Verify login 
+    /*
+ * User logged:
+What if multiple devices
+ */
+    
+
+
+    public void CreateUser(string username,string password)
+    {
+        dataCommunicator.CreateNewUser(username, password);
     }
 
 
-    //Push in a UserID and tokenSession 
-    //We willverify what the User's current tokenSession is while looking at what we have stored
-    public void newLogin()
+    //Invalidate tokens after 30 days
+    //Because login, there is no token next
+    public void LoginRequest(string username, string password)
     {
-
-    }
-
-    public void newItem(string tokenSession,int userID,string itemName, int itemQuantity)
-    {
-        if(user.verifyUser(tokenSession,userID))
+        string? information = dataCommunicator.GetLoginInfo(username);
+        if (information != null && information == password)
         {
-            dataCommunicator.CreateItem(userID,itemName,itemQuantity);
+            string? test = GenerateSessionToken(username);
+            //New session token
+            Console.WriteLine("Login success!");
+            //DEBUG
+            Console.WriteLine("Generating session token..." + "\nNew token: " + test);
+        }
+        else
+        {
+            Console.WriteLine("Access denied");
         }
     }
 
-    public void addToItem(string tokenSession, int userID,int itemID, int addition)
+    //PENDING
+    private string? GenerateSessionToken(string username)
     {
-        if (user.verifyUser(tokenSession, userID))
-        {
-            dataCommunicator.AddQuantity(userID,itemID,addition);
-        }
+        //Generate a token (TEST)
+
+        string newToken = "testToken";
+        dataCommunicator.SetUserToken(username, newToken);
+
+        return dataCommunicator.GetUserToken(username);
+    }
+
+    //Reverse of newlogin ig?
+    private void logout(int userId, string sessionToken)
+    {
+
     }
 
 
-    public void deleteItem(string tokenSession, int userID, int itemID)
+    //This will create a user, debug only
+    private void createNewUser(string Username, string Password)
     {
-        if (user.verifyUser(tokenSession, userID))
-        {
-            dataCommunicator.DeleteItem(userID,itemID);
-        }
     }
 
-    public void setNewQuantity(string tokenSession, int userID, int itemID,int newQuantity)
+    private void deleteUser(string tokenSession, int userID, string Username, string Password)
     {
-        if (user.verifyUser(tokenSession, userID))
-        {
-            dataCommunicator.setItemQuantity(userID,itemID,newQuantity);
-        }
     }
+
+    private bool verifyUser(string tokenSession, int userID)
+    {
+        return false;
+    }
+
+
+
+    private void removeSessionToken(string tokenSession, int userID)
+    {
+    }
+
+
+    //Does the user have a session token in the first place?
+    private void isThereSessionToken(int userID)
+    {
+
+    }    //Idea: web holds onto tokens and user ID
+
+
 }

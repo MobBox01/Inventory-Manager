@@ -7,6 +7,5 @@ public class InventoryItem
 	public int userID { get; set; }
 }
 
-
 // +1, -1 buttons
 //Set -> Name, Number

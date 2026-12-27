@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Identity.Data;
 using System.Text.Json;
 
@@ -6,8 +5,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 var app = builder.Build();
 var warehouse = new Warehouse();
+
 app.UseDefaultFiles();
 app.UseStaticFiles();
+
+//TODO: USE WAREHOUSE FOR THESE. FIRST ENSURE WAREHOUSE IS DEALT WITH BEFORE ENDPOINTS
+
 
 //Scenario 1: + button -> adds 1 
 //app.PostMap 
@@ -23,17 +26,20 @@ app.MapPost("/receive-name", (JsonElement e) =>
     string username = e.GetProperty("username").GetString();
     string password = e.GetProperty("password").GetString();
 
+    warehouse.LoginRequest(username, password);
 
-    Console.WriteLine($"Username: {username}\nPassword: {password}");
-    return Results.Ok($"Username: {username}\nPassword: {password}");
+    return Results.Ok();
 });
 
+app.Run();
+
+/*
 app.MapPost("/addition", (JsonElement e) =>
 {
     string addition = e.GetProperty("additionAmount").GetString();
 
 
-    return Results.Ok($"Username: cock and balls");
+    return Results.Ok($"PENDING");
 });
 
 app.MapPost("/name-change", (JsonElement e) =>
@@ -41,7 +47,7 @@ app.MapPost("/name-change", (JsonElement e) =>
     string addition = e.GetProperty("newName").GetString();
 
 
-    return Results.Ok($"Username: cock and balls");
+    return Results.Ok($"PENDING");
 });
 
 app.MapPost("/delete-request", (JsonElement e) =>
@@ -49,7 +55,7 @@ app.MapPost("/delete-request", (JsonElement e) =>
     string addition = e.GetProperty("itemID").GetString();
 
 
-    return Results.Ok($"Username: cock and balls");
+    return Results.Ok($"PENDING");
 });
 
 app.MapPost("/create-request", (JsonElement e) =>
@@ -60,7 +66,7 @@ app.MapPost("/create-request", (JsonElement e) =>
 
 
 
-    return Results.Ok($"Username: cock and balls");
+    return Results.Ok($"PENDING");
 });
 
 app.MapPost("/verify-login", (JsonElement e)=> 
@@ -68,6 +74,6 @@ app.MapPost("/verify-login", (JsonElement e)=>
     string addition = e.GetProperty("itemID").GetString();
 
 
-    return Results.Ok($"Username: cock and balls");
+    return Results.Ok($"PENDING");
 });
-app.Run();
+*/

@@ -10,7 +10,6 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 const form = document.getElementById("loginForm");
 const usernameElement = document.getElementById("username");
 const passwordElement = document.getElementById("password");
-const addition = document.getElementById("addition");
 form.addEventListener("submit", (e) => __awaiter(void 0, void 0, void 0, function* () {
     e.preventDefault();
     yield fetch("/receive-name", {
@@ -19,16 +18,6 @@ form.addEventListener("submit", (e) => __awaiter(void 0, void 0, void 0, functio
         body: JSON.stringify({
             username: usernameElement.value,
             password: passwordElement.value
-        })
-    });
-}));
-form.addEventListener("addition", (e) => __awaiter(void 0, void 0, void 0, function* () {
-    e.preventDefault();
-    yield fetch("/addition", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            username: usernameElement.value,
         })
     });
 }));
